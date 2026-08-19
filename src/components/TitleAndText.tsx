@@ -13,7 +13,7 @@ export default function TitleAndText({ items }: Props) {
     return (
         <div className="flex gap-10">
             {items.map(({ title, text }, index) => (
-                <div className="flex items-center relative justify-between">
+                <div className="flex items-center relative justify-between" key={index}>
                     <div className="flex flex-col" key={index}>
                         <h2 className="font-bold text-shadow-md">{title}</h2>
                         <div className="flex items-center gap-2">

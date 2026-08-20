@@ -1,12 +1,22 @@
-import { FaStar } from "react-icons/fa";
+import { IconType } from "react-icons";
+import { FaRegStar, FaStar } from "react-icons/fa";
 
-
-export default function Stars({quantity}:{quantity:string}) {
+type Props = {
+    quantity: number
+    size: number
+}
+export default function Stars(props:Props) {
+        const stars:IconType[] = [FaRegStar,FaRegStar,FaRegStar,FaRegStar,FaRegStar];
+        for(let i = 0; i < Number(props.quantity);i++) {
+            stars[i] = FaStar
+        }
     return (
-        <div className="flex items-center gap-3"    >
-            {Array.from({ length: Number(quantity) }).map((_, index) => (
-                <FaStar key={index} size={20} />
-            ))}
-        </div>
+        
+        
+                stars.map((Star,index) => (
+                    <Star size={props.size} key={index} />
+                ))
+            
+       
     )
 }

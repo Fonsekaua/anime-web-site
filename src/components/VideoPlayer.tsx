@@ -8,9 +8,10 @@ import { MdFullscreen, MdFullscreenExit } from "react-icons/md"
 
 type Props = {
     src: string
+    poster: string
 }
 
-export default function VideoPlayer({ src }: Props) {
+export default function VideoPlayer({ src, poster }: Props) {
     const [play, setPlay] = useState(false)
     const [muted, setMuted] = useState(false)
     const [fullScreen, setFullScreen] = useState(false)
@@ -47,7 +48,7 @@ export default function VideoPlayer({ src }: Props) {
                 Trailer:
             </h2>
             <div
-                className={`w-full h-52 relative flex items-center justify-around bg-zinc-900/50 overflow-hidden rounded-sm ${fullScreen ? "fixed w-screen h-screen top-0 left-0" : "w-full h-h2 "}`}
+                className={`w-full h-52 relative flex items-center justify-around bg-zinc-900/50 overflow-hidden rounded-sm`}
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}
             >
@@ -55,8 +56,9 @@ export default function VideoPlayer({ src }: Props) {
                     ref={videoRef}
                     src={src}
                     loop
-
-                    className={`absolute transition-all inset-0  rounded-sm shadow object-cover ${play ? "blur-none" : "blur-[3px]"}`}
+                    poster={poster}
+                    className={`absolute inset-0 w-full h-full object-cover rounded-sm shadow transition-all ${play ? "blur-none" : "blur-[3px]"
+                        }`}
                 />
 
                 <div className={`absolute transition-all inset-0 z-10 rounded-sm ${play ? "opacity-0 bg-transparent" : "opacity-100  bg-black/50"}`} />
@@ -71,7 +73,7 @@ export default function VideoPlayer({ src }: Props) {
                 </button>
 
                 <button
-                    className={`absolute z-10 flex items-center justify-center w-14 h-14 rounded-full transition-all text-red-500  cursor-pointer ${hover ? 'scale-100' : "scale-0"}`}
+                    className={`absolute z-10 flex items-center justify-center w-14 h-14 rounded-full transition-all text-sky-600 bg-sky-500/20 cursor-pointer ${hover ? 'scale-100' : "scale-0"}`}
                     onClick={() => setPlay(!play)}
                 >
                     {
